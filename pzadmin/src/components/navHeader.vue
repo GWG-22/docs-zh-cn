@@ -1,7 +1,7 @@
 <template>
     <div class="header-container">
         <div class="header-left flex-box">
-            <el-icon class="icon" size="20"><Fold /></el-icon>
+            <el-icon class="icon" size="20" @click="store.commit('collapseMenu')"><Fold /></el-icon>
         </div>
         <div class="header-right">
             <el-dropdown>
@@ -21,9 +21,14 @@
     </div>
 </template>
 <script setup>
+import {useRouter } from 'vue-router'
+import { useStore } from 'vuex'
+//拿到store的实例
+const store = useStore()
+
 </script>
 
-<style lang="less" scoped>
+<style lang="less" >
 .flex-box{
     display: flex;
     align-items: center;

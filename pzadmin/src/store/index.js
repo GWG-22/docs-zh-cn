@@ -1,10 +1,8 @@
 import {createStore} from 'vuex'
 import menu from './menu'
 
-createStore({
+export default createStore({
     modulles:{
         menu
     }
-}
-
-)
+})
