@@ -33,6 +33,7 @@
 <script setup>
 import {useRouter} from 'vue-router'
 import TreeMenu from './treeMenu.vue'
+import { useStore } from 'vuex'
 
 
 // 点击菜单跳转
@@ -41,15 +42,16 @@ import TreeMenu from './treeMenu.vue'
 //     router.push(item.path)
 //   }
 // }
+const store = useStore();
 const router = useRouter()
 
 const props = defineProps(['menuData','index'])
 //创建router实例
 //点击菜单
 const handleClick =(item,active) =>{
-    store.comit("addMenu",item.path)
-    store.comit("updateMenuActive",active)
-
+    store.commit("addMenu",item.path)
+    store.commit("updateMenuActive",active)
+    store.commit('addMenu',item.meta)
     router.push(item.meta.path);
 };
 </script>

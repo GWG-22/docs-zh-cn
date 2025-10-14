@@ -2,6 +2,16 @@
     <div class="header-container">
         <div class="header-left flex-box">
             <el-icon class="icon" size="20" @click="store.commit('collapseMenu')"><Fold /></el-icon>
+            <ul class="flex-box">
+                <li 
+                    v-for="(item) in selectMenu" 
+                    :key="item.path"
+                    class="tab fex-box">
+                    <el-icon class="icon" size="20"><component: is="item.icon" /></el-icon>
+                    {{item.name}}
+                    <el-icon class="icon" size="20"><Close /></el-icon>
+                </li>
+            </ul>
         </div>
         <div class="header-right">
             <el-dropdown>
@@ -21,11 +31,12 @@
     </div>
 </template>
 <script setup>
-import {useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { useStore } from 'vuex'
 //拿到store的实例
 const store = useStore()
-
+const selectMenu = computed(()=>store.state.menu.selelMenu)
 </script>
 
 <style lang="less" >
