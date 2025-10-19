@@ -1,19 +1,19 @@
 <template>
-        <el-menu
-        :style="{ width: !isCollapse ? '230px' : '64px'}"
+      <el-menu
+        :style="{ width: !isCollapse ? '230px' : '64px' }"
+        :default-active="active"
+        class="aside-container"
         active-text-color="#ffd04b"
         background-color="#545c64"
-        class="aside-container"
-        default-active="2"
         text-color="#fff"
+        :collapse="isCollapse"
         @open="handleOpen"
         @close="handleClose"
-        :collapse="isCollapse"
       >
       <p class="logo-lg">
         {{ isCollapse ? 'DIDI' : 'DIDI Peizhen' }}
       </p>
-        <TreeMenu :index="1" :menuData="menuData" />
+      <tree-menu :index="1" :menuData="menuData" />
       </el-menu>
 </template>
 
@@ -35,16 +35,16 @@
     const handleClose = () =>{}
 </script>
 
-<style lang ="less">
+<style lang ="less" scoped>
 .aside-container {
-    height: 100%;
-    .logo-lg {
-      font-size: 20px;
-      text-align: center;
-      height: 50px;
-      line-height: 50px;
-      color: #fff;
-    }
+  height: 100%;
+  .logo-lg {
+    font-size: 20px;
+    text-align: center;
+    height: 50px;
+    line-height: 50px;
+    color: #fff;
+  }
 }
 </style>
 

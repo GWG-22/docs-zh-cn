@@ -10,9 +10,11 @@
                     class="tab flex-box">
                     <el-icon  size="12"><component :is="item.icon" /></el-icon>
                     <router-link class="text flex-box" :to="{path: item.path}">
-                         {{item.name}}
+                        {{item.name}}
                     </router-link>
-                    <el-icon  size="12" class="close"><Close /></el-icon>
+                    <el-icon  size="12" class="close" @click="closeTab(item,index)">
+                        <Close />
+                    </el-icon>
                 </li>
             </ul>
         </div>
@@ -41,7 +43,33 @@ import { useStore } from 'vuex'
 const store = useStore()
 //当前的路由对象
 const route =useRoute()
+const router =useRouter()
 const selectMenu = computed(()=>store.state.menu.selectMenu)
+
+//点击关闭tag
+const closeTab = (item,index)=>{
+    store.commit('closeMenu',item)
+    //删除的非当前页tag
+    if(route.path !== item.path){
+        return
+    }
+    const selectMenuData = selectMenu.value
+    //删除的最后一项
+    if(index === selectMenuData.length){
+        //如果tag只有一个元素
+        if(!selectMenuData.length){
+             router.push('/')
+        } else{
+            router.push({
+                path:selectMenuData[index-1].path
+            })
+        }
+    }else{//如果删除的是中间的位置tag
+        router.push({
+            path:selectMenuData[index-1].path
+        })
+    }
+}
 </script>
 
 <style lang="less" >
